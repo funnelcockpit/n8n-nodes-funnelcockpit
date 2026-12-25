@@ -1,5 +1,5 @@
 {
-  "node": "n8n-nodes-funnelcockpit.funnelCockpitTrigger",
+  "node": "@funnelcockpit/n8n-nodes-funnelcockpit.funnelCockpitTrigger",
   "nodeVersion": "1.0",
   "codexVersion": "1.0",
   "categories": ["Marketing & Content", "Sales"],

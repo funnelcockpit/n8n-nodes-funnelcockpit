@@ -30,7 +30,7 @@ jobs:
           node <<'JS'
           const pkg = require('./package.json');
           const assert = require('node:assert/strict');
-          assert.equal(pkg.name, 'n8n-nodes-funnelcockpit');
+          assert.equal(pkg.name, '@funnelcockpit/n8n-nodes-funnelcockpit');
           assert.ok(!pkg.private, 'The package is still private');
           assert.equal(pkg.license, 'MIT');
           assert.equal(pkg.repository?.url, 'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git');

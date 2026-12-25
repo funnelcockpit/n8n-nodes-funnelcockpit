@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-funnelcockpit",
+  "name": "@funnelcockpit/n8n-nodes-funnelcockpit",
   "version": "0.1.0",
   "description": "Capture FunnelCockpit leads, sync CRM contacts and manage email tags in n8n workflows",
   "keywords": [

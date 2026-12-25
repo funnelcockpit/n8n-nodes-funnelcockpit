@@ -4,7 +4,11 @@ Turn [FunnelCockpit](https://funnelcockpit.com/) form submissions into CRM conta
 
 ## Installation
 
-On self-hosted n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-funnelcockpit`. Follow the [n8n community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/). This package uses the n8n HTTP and credential helpers and has no runtime dependencies.
+On self-hosted n8n, open **Settings → Community nodes → Install** and enter `@funnelcockpit/n8n-nodes-funnelcockpit`. Follow the [n8n community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/). This package uses the n8n HTTP and credential helpers and has no runtime dependencies.
+
+### Moving from the unscoped package
+
+If you already use `n8n-nodes-funnelcockpit`, back up your workflows before switching. The two packages register the same credentials, so install only one at a time. In exported workflow JSON, replace the node type prefix `n8n-nodes-funnelcockpit.` with `@funnelcockpit/n8n-nodes-funnelcockpit.`. Import the updated workflows, check credentials and test before activation. A new trigger starts with a fresh polling baseline.
 
 ## Credentials
 

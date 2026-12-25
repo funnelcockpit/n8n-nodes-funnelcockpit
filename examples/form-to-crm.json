@@ -18,7 +18,7 @@
       },
       "id": "035d227f-9965-4ed3-9f75-2479a8937d75",
       "name": "New form submission",
-      "type": "n8n-nodes-funnelcockpit.funnelCockpitTrigger",
+      "type": "@funnelcockpit/n8n-nodes-funnelcockpit.funnelCockpitTrigger",
       "typeVersion": 1,
       "position": [220, 300]
     },
@@ -32,7 +32,7 @@
       },
       "id": "8edbf0a7-7cc7-4b0a-a263-d194a22a59dd",
       "name": "Create or update CRM contact",
-      "type": "n8n-nodes-funnelcockpit.funnelCockpit",
+      "type": "@funnelcockpit/n8n-nodes-funnelcockpit.funnelCockpit",
       "typeVersion": 1,
       "position": [520, 300]
     },
@@ -45,7 +45,7 @@
       },
       "id": "bf8afadd-d45b-417c-aed9-9debdf117945",
       "name": "Add email tag",
-      "type": "n8n-nodes-funnelcockpit.funnelCockpit",
+      "type": "@funnelcockpit/n8n-nodes-funnelcockpit.funnelCockpit",
       "typeVersion": 1,
       "position": [820, 300]
     }
