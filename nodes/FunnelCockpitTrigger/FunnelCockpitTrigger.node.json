@@ -1,0 +1,25 @@
+{
+  "node": "n8n-nodes-funnelcockpit.funnelCockpitTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content", "Sales"],
+  "alias": [
+    "Funnel Cockpit",
+    "Leads",
+    "Form submissions",
+    "New contacts",
+    "Lead generation"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit#readme"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit#credentials"
+      }
+    ]
+  }
+}

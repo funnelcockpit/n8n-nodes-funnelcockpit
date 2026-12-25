@@ -1,0 +1,81 @@
+{
+  "name": "FunnelCockpit | Turn form submissions into tagged CRM contacts",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "event": "submission",
+        "formId": "",
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        }
+      },
+      "id": "035d227f-9965-4ed3-9f75-2479a8937d75",
+      "name": "New form submission",
+      "type": "n8n-nodes-funnelcockpit.funnelCockpitTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "operation": "upsert",
+        "crmId": "",
+        "email": "={{ $json.fields.field0 }}",
+        "fields": {}
+      },
+      "id": "8edbf0a7-7cc7-4b0a-a263-d194a22a59dd",
+      "name": "Create or update CRM contact",
+      "type": "n8n-nodes-funnelcockpit.funnelCockpit",
+      "typeVersion": 1,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "operation": "addTag",
+        "contactId": "={{ $json.contactId }}",
+        "tagId": ""
+      },
+      "id": "bf8afadd-d45b-417c-aed9-9debdf117945",
+      "name": "Add email tag",
+      "type": "n8n-nodes-funnelcockpit.funnelCockpit",
+      "typeVersion": 1,
+      "position": [820, 300]
+    }
+  ],
+  "connections": {
+    "New form submission": {
+      "main": [
+        [
+          {
+            "node": "Create or update CRM contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update CRM contact": {
+      "main": [
+        [
+          {
+            "node": "Add email tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

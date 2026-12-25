@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-funnelcockpit",
+  "version": "0.1.0",
+  "description": "Capture FunnelCockpit leads, sync CRM contacts and manage email tags in n8n workflows",
+  "keywords": [
+    "n8n-community-node-package",
+    "funnelcockpit",
+    "lead generation",
+    "forms",
+    "crm",
+    "email marketing",
+    "marketing automation"
+  ],
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc && cp nodes/FunnelCockpit/*.svg nodes/FunnelCockpit/*.json dist/nodes/FunnelCockpit/ && cp nodes/FunnelCockpitTrigger/*.json dist/nodes/FunnelCockpitTrigger/",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/FunnelCockpitOAuth2Api.credentials.js",
+      "dist/credentials/FunnelCockpitApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/FunnelCockpit/FunnelCockpit.node.js",
+      "dist/nodes/FunnelCockpitTrigger/FunnelCockpitTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "2.50.15",
+    "typescript": "7.1.2"
+  },
+  "author": {
+    "name": "FunnelCockpit",
+    "url": "https://funnelcockpit.com/",
+    "email": "support@funnelcockpit.com"
+  },
+  "homepage": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit#readme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funnelcockpit/n8n-nodes-funnelcockpit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

@@ -1,0 +1,61 @@
+name: Publish FunnelCockpit nodes to npm
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: npm publication mode
+        required: true
+        type: choice
+        options:
+          - verify
+          - stage
+          - publish
+        default: verify
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check that the release package is public and linked to this repository
+        run: |
+          node <<'JS'
+          const pkg = require('./package.json');
+          const assert = require('node:assert/strict');
+          assert.equal(pkg.name, 'n8n-nodes-funnelcockpit');
+          assert.ok(!pkg.private, 'The package is still private');
+          assert.equal(pkg.license, 'MIT');
+          assert.equal(pkg.repository?.url, 'git+https://github.com/' + process.env.GITHUB_REPOSITORY + '.git');
+          JS
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.5.0
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm pack --dry-run --ignore-scripts
+      - name: Validate the community package
+        run: npm exec --yes --ignore-scripts --package=@n8n/scan-community-package@1.9.0 -- scan-community-package .
+      - name: Stage for npm account approval
+        if: inputs.mode == 'stage'
+        run: npm stage publish --access public --provenance --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm
+        if: inputs.mode == 'publish'
+        run: npm publish --access public --provenance --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

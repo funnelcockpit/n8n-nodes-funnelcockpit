@@ -1,0 +1,25 @@
+{
+  "node": "n8n-nodes-funnelcockpit.funnelCockpit",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content", "Sales"],
+  "alias": [
+    "Funnel Cockpit",
+    "CRM",
+    "Contacts",
+    "Email tags",
+    "Email marketing"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit#readme"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://github.com/funnelcockpit/n8n-nodes-funnelcockpit#credentials"
+      }
+    ]
+  }
+}
